@@ -9,13 +9,17 @@
 </head>
 <body>
     <main>
-        <div id="logout-container">
-            <p id="logout-text" style="display: inline-block;">Are you sure you want to logout?</p> <br>
-            <button style="color: white; background-color: red;" id="logout-yes-btn">YES</button>
-            <button style="color: white; background-color: green;" id="logout-no-btn">NO</button>
-            </div>
+    <div class="logout-modal-container">
+        <div class="content">
+        <div class="indicator">&#9888;</div>
+        <span id="logout-message">Are You Sure You Want To Logout?</span>
+        <div class="logout-btn-container">
+            <button id="btn-logout">Logout</button>
+            <button id="btn-cancel">Cancel</button>
+        </div>
+        </div>
+    </div>
     </main>
-
     <script src="logout.js"></script>
 </body>
 </html>

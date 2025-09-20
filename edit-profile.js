@@ -7,12 +7,23 @@ const lastName = document.getElementById('last-name');
 const email = document.getElementById('email');
 
 const phone = document.getElementById('phone');
+const gender = document.getElementById('gender');
 const qualification = document.getElementById('qualification');
 const bio = document.getElementById('bio');
 
 const submitBtn = document.querySelector('.btn-edit-profile');
 
-const operationDone = document.getElementById('operation-done');
+// const operationDone = document.getElementById('operation-done');
+
+document.querySelector('.message-modal-container').addEventListener('click', () => {
+    document.querySelector('.message-modal-container').style.display = 'none';
+})
+
+function displayMessageModal(messageSymbol, message){
+    document.querySelector('.message-modal-container').style.display = 'flex';
+    document.querySelector('.message-symbol').innerHTML = messageSymbol;
+    document.getElementById('message').textContent = message;
+}
 
 menuToggle.addEventListener('click', () => {
     if(menuToggle.textContent === '☰'){
@@ -26,21 +37,21 @@ menuToggle.addEventListener('click', () => {
     }
 });
 
-firstName.addEventListener('input', () => {
-    operationDone.style.display = 'none';
-})
-lastName.addEventListener('input', () => {
-    operationDone.style.display = 'none';
-})
-phone.addEventListener('input', () => {
-    operationDone.style.display = 'none';
-})
-qualification.addEventListener('input', () => {
-    operationDone.style.display = 'none';
-})
-bio.addEventListener('input', () => {
-    operationDone.style.display = 'none';
-})
+// firstName.addEventListener('input', () => {
+//     operationDone.style.display = 'none';
+// })
+// lastName.addEventListener('input', () => {
+//     operationDone.style.display = 'none';
+// })
+// phone.addEventListener('input', () => {
+//     operationDone.style.display = 'none';
+// })
+// qualification.addEventListener('input', () => {
+//     operationDone.style.display = 'none';
+// })
+// bio.addEventListener('input', () => {
+//     operationDone.style.display = 'none';
+// })
 
 const accessToken=localStorage.getItem('accessToken');
 
@@ -92,6 +103,7 @@ function getTeacher(){
     })
     .then(data => {
         phone.value = data.phone;
+        gender.value = data.gender;
         qualification.value = data.highest_qualification;
         if(data.bio === ''){
             bio.value = 'No bio';
@@ -161,6 +173,7 @@ function updateTeacher(){
     },
     body: JSON.stringify({
         phone: phone.value,
+        gender: gender.value,
         highest_qualification: qualification.value,
         bio: bio.value,
     })
@@ -170,8 +183,9 @@ function updateTeacher(){
       throw new Error('Network was not ok');
     }
     else{
-        operationDone.style.display = 'block';
-        window.location.href='#operation-done'
+        // operationDone.style.display = 'block';
+        // window.location.href='#operation-done'
+        displayMessageModal('&#10004', 'Operation done successfully!')
         submitBtn.disabled = false;
         if (submitBtn.disabled === false) {
             submitBtn.style.opacity = '100%';

@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Subject Dashboard</title>
+    <title>Edit Subject</title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="edit-subject.css">
 </head>
-<body>
+<body id="body">
     <div class="dashboard">
         <!-- Sidebar -->
         <aside class="sidebar">
@@ -26,9 +26,13 @@
 
         <!-- Main Content -->
         <main class="main-content">
-
+            <div class="message-modal-container" style="display: none;">
+                <div class="message-symbol"></div>
+                <span id="message"></span>
+            </div>
+            
             <div class="menu-toggle-container">
-                <button class="menu-toggle">☰</button> <!-- Hamburger Menu -->
+                <button class="menu-toggle">☰</button>
                 <hr>
             </div>
 
@@ -36,30 +40,37 @@
                 <h1>Edit Subject</h1>
             </header>
 
-            <div id="operation-done" style=" display: none; background-color: rgb(192, 253, 192); color: green; box-shadow: 0px 0px 20px 0px rgb(200, 255, 200); padding: 2px 20px;">
+            <!-- <div id="operation-done" class="operation-done">
                 <p>Operation done successfully!</p>
-            </div>
+            </div> -->
 
             <div class="back-link">
                 <a href="subject.html">Back</a>
             </div>
 
             <section class="edit-subject">
-                <form id="edit-subject-form">
-                    <label for="subject">Subject</label>
-                    <input type="text" id="subject" name="subject" required>
 
-                    <label for="amount">Amount(GHS)/day of teaching</label>
+
+                <form id="edit-subject-form">
+                    <label for="school-level">School Level</label>
+                    <select id="school-level" required></select>
+
+                    <label for="platform-subject">Subject</label>
+                    <select id="platform-subject" required></select>
+
+                    <label for="amount">Amount (GHS)/day of Teaching</label>
                     <input type="text" id="amount" name="amount" required>
 
-                    <label for="teaching-day">Day to teach</label>
-                    <input type="teaching-day" id="teaching-day" name="teaching-day" required>
+                    <div class="shedule-container">
+                        <h3>Schedules for This Subject</h3>
+                        <div id="schedule-fields">
+                            <!-- Existing schedules will be loaded here dynamically -->
+                        </div>
 
-                    <label for="start-time">Start time</label>
-                    <input type="time" id="start-time" name="start-time" required>
-
-                    <label for="end-time">End time</label>
-                    <input type="time" id="end-time" name="end-time" required>
+                        <div class="add-schedule-btn-container">
+                            <button type="button" id="add-schedule-btn">+ Add Another Schedule</button>
+                        </div>
+                    </div>
 
                     <button type="submit" class="btn-edit-subject">Update Subject</button>
                 </form>

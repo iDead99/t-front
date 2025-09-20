@@ -1,27 +1,96 @@
-/* General Styles */
+/* ---------------- Global Styles ---------------- */
 body, html {
     margin: 0;
     padding: 0;
-    font-family: 'Poppins', sans-serif;
-    color: #333;
-    background-color: #f4f4f4;
-    animation: fadeIn 0.8s ease-out forwards;
+    font-family: 'Roboto', sans-serif;
+    background: #f4f6fb;
+    color: #2d3436;
+    line-height: 1.6;
+    animation: fadeIn 0.6s ease-in;
+}
+/* animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-h3 {
-    text-align: center;
-    margin-bottom: 20px;
-    background-color: #f9f9f9;
-    padding: 2%;
+/* ====inactive-modal==== */
+.inactive-modal-container{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 30px 0;
+  background-color: #1A365D;
+  animation: slideDown 0.3s ease-out forwards;
+  z-index: 100;
+}
+.inactive-modal-container .indicator{
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+}
+.inactive-modal-container span{
+  font-size: 20px;
+  color: white;
+  font-weight: bold;
+  text-align: center;
 }
 
-/* Header Section */
+.inactive-btn-container{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+.inactive-btn-container button{
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 16px;
+  border: none;
+  color: var(--primary);
+  font-weight: bold;
+  background-color: #fff;
+}
+.inactive-btn-container button:hover{
+  transform:translateY(-1px)
+}
+#btn-no{
+  background-color: #ffffffa1;
+}
+
+@keyframes slideDown {
+  0% {
+    transform: translateY(-360%);
+  }
+  80% {
+    transform: translateY(20%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+
+h1, h2, h3, h4 {
+    margin: 0;
+    font-weight: 600;
+}
+
+/* ---------------- Header ---------------- */
 .header {
-    background-color: #007BFF;
-    padding: 20px;
+    background: linear-gradient(90deg, #007BFF, #00CFFF);
+    padding: 16px 20px;
     position: sticky;
     top: 0;
     z-index: 10;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
 }
 
 .header .container {
@@ -29,221 +98,445 @@ h3 {
     justify-content: space-between;
     align-items: center;
 }
-.logo-container{
+
+.logo-container {
     display: flex;
     align-items: center;
     gap: 10px;
 }
-.logo-container img{
-    width: 20%;
-    background-color: white;
+.logo-container img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #fff;
+    padding: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
 }
-.header .container h1 {
-    color: white;
-    font-size: 24px;
+.site-name {
+    font-size: 20px;
+    color: #fff;
+    font-weight: 700;
 }
 
 .nav-links a {
-    background-color: #222;
-    color: white;
-    padding: 10px 15px;
-    border-radius: 5px;
+    color: #fff;
+    background: #222;
+    padding: 8px 14px;
+    border-radius: 6px;
     text-decoration: none;
-    transition: background 0.3s ease;
+    font-weight: 500;
+    transition: all 0.3s ease;
 }
-
 .nav-links a:hover {
-    background-color: #444;
+    background: #444;
+    transform: translateY(-2px);
 }
 
-/* Teacher Info Section */
+/* ---------------- Teacher Info ---------------- */
 .teacher-name-container {
     display: flex;
     justify-content: center;
-    background-color: #2c3e50;
-    padding: 12px 0;
+    background: #2c3e50;
+    padding: 14px;
+    box-shadow: inset 0 -3px 6px rgba(0,0,0,0.1);
 }
-
 .teacher-name-container span {
-    color: white;
-    font-size: 1.8em;
+    font-size: 1.9rem;
     font-weight: bold;
+    color: #fff;
+    letter-spacing: 1px;
     text-transform: capitalize;
 }
 
 .teacher-image-container {
     display: flex;
     justify-content: center;
-    padding: 15px 0;
+    padding: 18px 0;
 }
-
 .teacher-image {
     width: 150px;
     height: 150px;
-    object-fit: cover;
     border-radius: 50%;
-    border: 4px solid white;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    object-fit: cover;
+    border: 5px solid #fff;
+    box-shadow: 0px 6px 18px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+.teacher-image:hover {
+    transform: scale(1.08);
 }
 
-/* Inquiry Button */
+/* ---------------- Inquiry Button ---------------- */
 .inquiry-btn-container {
     display: flex;
-    justify-content: center;
     flex-direction: column;
     align-items: center;
+    gap: 10px;
     margin-top: 10px;
 }
-
-.inquiry-btn {
-    background-color: #2ecc71;
-    font-size: 18px;
-    padding: 12px 20px;
-    border-radius: 8px;
-    border: none;
-    color: white;
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease;
+.teacher-status-msg {
+    font-size: 1rem;
     font-weight: 500;
+    color: #555;
 }
-
+.inquiry-btn {
+    background: linear-gradient(90deg, #28a745, #20c997);
+    color: white;
+    font-size: 16px;
+    padding: 12px 26px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+}
 .inquiry-btn:hover {
-    background-color: #27ae60;
-    transform: scale(1.05);
+    background: linear-gradient(90deg, #1e7e34, #17a589);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
 }
 
-/* Additional Data Section */
+/* ---------------- Teacher Additional Data ---------------- */
 .teacher-additional-data-container {
     display: flex;
-    align-items: center;
     flex-direction: column;
-    justify-content: space-around;
-    padding: 20px;
-    gap: 20px;
+    align-items: center;
+    padding: 24px 20px;
+    gap: 24px;
 }
 
-.teacher-subject-container,
-.teacher-address-container {
+.subject-container,
+.address-container {
     width: 90%;
-    max-width: 400px;
-    background-color: white;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    padding: 15px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    max-height: 12em;
+    max-width: 500px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
     overflow-y: auto;
+    max-height: 14em;
     scrollbar-width: thin;
 }
 
-.teacher-subject-title,
-.teacher-address-title {
+/* Section Titles */
+.subject-title,
+.address-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 12px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #007BFF, #00CFFF);
+    color: #fff;
+    letter-spacing: 0.5px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+/* Subject Card */
+.subject-card {
+    background: #fff;
+    border: 1px solid #e1e4f2;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.subject-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+.subject-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #007BFF;
+}
+.subject-card p {
+    margin: 4px 0;
+    font-size: 0.95rem;
+    color: #444;
+}
+
+
+/* ---------------- Schedule Section ---------------- */
+.subject-schedule {
+    margin-top: 14px;
+    padding: 12px;
+    background: #f8fbff;
+    border: 1px solid #e1eaff;
+    border-radius: 10px;
+}
+
+.schedule-title {
+    font-size: 1rem;
+    font-weight: 600;
     margin-bottom: 10px;
-    background-color: #333;
-    padding: 8px 12px;
-    color: white;
-    border-radius: 5px;
-    font-weight: bold;
-    width: 100%;
-    text-align: center;
+    color: #2c3e50;
+    text-align: left;
+    border-left: 4px solid #007BFF;
+    padding-left: 8px;
 }
-.teacher-address, .teacher-subject{
-    list-style: none;
+
+.schedule-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    padding: 6px 8px;
+    border-radius: 6px;
+    overflow-x: auto;          /* allows horizontal scroll if badges overflow */
+    white-space: nowrap;       /* prevents badges from wrapping */
+    scrollbar-width: none;
+}
+
+/* ---------------- Badges ---------------- */
+.badge {
+    font-size: 0.85rem;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+    background: #fff;
+    border: 1px solid #007BFF;
+    color: #007BFF;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.badge.day {
+    border-color: #ff9800;
+    color: #ff9800;
+    background: #fff8f0;
+}
+
+.badge.time {
+    border-color: #17a589;
+    color: #17a589;
+    background: #f0fff8;
+}
+
+.badge.price {
+    border-color: #28a745;
+    color: #28a745;
+    background: #f6fff8;
+}
+
+/* ---------------- Availability Status ---------------- */
+.availability {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-left: auto;        /* push to right */
+    padding: 4px 12px;
+    border-radius: 6px;
+    display: inline-block;
+    min-width: 100px;
     text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    white-space: nowrap;      /* keep label on one line */
+}
+
+.availability.yes {
+    color: #28a745;
+    background: #e8f9ee;
+}
+
+.availability.no {
+    color: #dc3545;
+    background: #fdecec;
+}
+
+/* ---------------- Occupied Schedule Row ---------------- */
+.schedule-item.occupied {
+    background: #fffafa;
+    border-left: 4px solid #dc3545;
+    border-radius: 6px;
+    padding: 6px 8px;
+    transition: background 0.2s;
+}
+
+.schedule-item:not(.occupied):hover {
+    background: #f0f8ff;
 }
 
 
+/* Address Section */
+/* ---------------- Teacher Address Card ---------------- */
+.teacher-address {
+    display: flex;                  /* use flex for better alignment if needed */
+    align-items: center;
+    gap: 10px;                      /* spacing for multiple spans/icons */
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #f8fbff;            /* like schedule background */
+    border: 1px solid #e1eaff;
+    font-size: 0.95rem;
+    color: #2c3e50;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+    transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.teacher-address:hover {
+    background: #e6f3ff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+}
+
+/* ---------------- Inner Address Badge ---------------- */
+.address {
+    font-size: 0.85rem;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 500;
+    background: #fff;
+    border: 1px solid #007BFF;
+    color: #007BFF;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    text-align: center;
+    white-space: nowrap;
+}
+
+
+
+
+/* ---------------- Modal ---------------- */
 .modal {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.685);
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.65);
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 11;
-    animation: fadeIn 1s ease-out forwards;
+    z-index: 1000;
+    backdrop-filter: blur(2px);
 }
-
 .modal-content {
-    width: fit-content;
     background: #fff;
-    padding: 20px;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    animation: slideUp 0.4s ease-out;
+}
+.modal-form h2 {
+    margin-bottom: 18px;
+    color: #2c3e50;
+    font-size: 1.3rem;
+}
+.modal-form input,
+.modal-form textarea,
+.modal-form select {
+    padding: 10px 12px;
+    width: 25em;
+    margin-bottom: 14px;
+    border: 1px solid #ddd;
     border-radius: 8px;
-    text-align: center;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    /* max-height: 20em; */
+    font-size: 0.95rem;
+    transition: border 0.3s ease, box-shadow 0.3s ease;
 }
-
-.modal-form input, textarea{
-    width: 250px;
-    padding: 7px;
-    margin-bottom: 10px;
+.modal-form input:focus,
+.modal-form select:focus,
+.modal-form textarea:focus {
+    border-color: #007BFF;
+    box-shadow: 0 0 6px rgba(0,123,255,0.3);
+    outline: none;
 }
-
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
 .modal-actions button {
-    padding: 10px 20px;
-    margin: 5px;
+    padding: 10px 18px;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
+    font-size: 1rem;
     cursor: pointer;
+    transition: all 0.3s ease;
 }
-
 .btn-submit {
-    background: #2980b9;
+    background: linear-gradient(90deg, #2980b9, #3498db);
     color: white;
 }
-
-.btn-cancel {
-    background: #ccc;
-    color: black;
-}
-
 .btn-submit:hover {
-    background: #216795;
+    background: linear-gradient(90deg, #216795, #2c80b4);
+    transform: translateY(-2px);
 }
-
+.btn-cancel {
+    background: #ddd;
+    color: #333;
+}
 .btn-cancel:hover {
-    background: #aaa;
+    background: #bbb;
+    transform: translateY(-2px);
 }
 
-@keyframes fadeIn {
+/* ---------------- Operation Done Modal ---------------- */
+#operation-done {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+}
+#operation-done span {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #2c3e50;
+}
+#operation-done button {
+    margin-top: 15px;
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: none;
+    font-size: 1.3rem;
+    background: linear-gradient(90deg, #27ae60, #2ecc71);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+#operation-done button:hover {
+    background: linear-gradient(90deg, #1e7e34, #239b56);
+    transform: translateY(-2px);
+}
+
+/* ---------------- Animations ---------------- */
+@keyframes slideUp {
     from {
+        transform: translateY(50px);
         opacity: 0;
     }
     to {
+        transform: translateY(0);
         opacity: 1;
     }
 }
 
-#operation-done {
-    width: fit-content;
-    background: #fff;
-    padding: 20px;
-    text-align: center;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    gap: 20px;
-}
-#operation-done span{
-    /* background-color: #007BFF; */
-    color: black;
-    /* box-shadow: 0px 0px 20px 0px black; */
-    padding: 10px;
-    font-size: 1.4rem;
-}
-#operation-done button {
-    padding: 5px 10px;
-    font-size: 1.2rem;
-    color: white;
-    background-color: #27ae60;
-    border: none;
-    border-radius: 5px;
+/* ---------------- Responsive ---------------- */
+@media (max-width: 600px) {
+    .teacher-image {
+        width: 120px;
+        height: 120px;
+    }
+    .teacher-name-container span {
+        font-size: 1.5rem;
+    }
+    .subject-container,
+    .address-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .modal-form input,
+    .modal-form select,
+    .modal-form textarea {
+        width: 15em;
+    }
 }

@@ -53,32 +53,92 @@ function getTeacher(){
     })
 }
 
-function getSubject(id){
-
-    fetch(`http://127.0.0.1:8000/manage_tutorlinc/subjects/?teacher__id=${id}`, {
+function getSubject(id) {
+    fetch(`http://127.0.0.1:8000/manage_tutorlinc/teacher_subjects/?teacher__id=${id}`, {
         headers: {
             'Authorization': `JWT ${accessToken}`,
             'Content-Type': 'application/json',
         }
     })
     .then(response => {
-        if(!response.ok){
-            throw new Error ('Network was not ok!')
+        if (!response.ok) {
+            throw new Error('Network was not ok!');
         }
         return response.json();
     })
     .then(data => {
-            displaySubject(data);
+        displaySubject(data);
     })
     .catch(error => {
         alert(error);
-    })
+    });
 }
+
+function displaySubject(subjectData) {
+    const tbody = document.getElementById('tbody');
+    tbody.innerHTML = '';
+
+    if (subjectData.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3">No subject available</td></tr>';
+        return;
+    }
+
+    subjectData.forEach(item => {        
+        const tr = document.createElement('tr');
+        tr.className = 'tr';
+
+        // --- Subject Name ---
+        const tdSubject = document.createElement('td');
+        tdSubject.textContent = item.platform_subject && item.platform_subject.name 
+            ? item.platform_subject.name 
+            : 'N/A';
+        tr.appendChild(tdSubject);
+
+        // --- Price ---
+        const tdPrice = document.createElement('td');
+        tdPrice.textContent = item.price ? `GHS ${item.price.toFixed(2)}` : 'N/A';
+        tr.appendChild(tdPrice);
+
+        // --- Actions (Edit/Delete) ---
+        const tdActions = document.createElement('td');
+
+        const btnEdit = document.createElement('button');
+        btnEdit.className = 'btn-edit';
+        btnEdit.textContent = 'Edit';
+        btnEdit.addEventListener('click', function () {
+            if (item.id) {
+                window.location.href = `edit-subject.html?id=${item.id}`;
+            }
+        });
+
+        const btnDelete = document.createElement('button');
+        btnDelete.className = 'btn-delete';
+        btnDelete.textContent = 'Delete';
+        btnDelete.addEventListener('click', function () {
+            // Make sure deleteSubjectModal, deleteSubjectDeleteBtn, and deleteSubjectCancelBtn exist in your HTML
+            deleteSubjectModal.style.display = 'flex';
+
+            deleteSubjectDeleteBtn.onclick = function () {
+                deleteSubject(item.id);
+            };
+            deleteSubjectCancelBtn.onclick = function () {
+                deleteSubjectModal.style.display = 'none';
+            };
+        });
+
+        tdActions.appendChild(btnEdit);
+        tdActions.appendChild(btnDelete);
+        tr.appendChild(tdActions);
+
+        tbody.appendChild(tr);
+    });
+}
+
 
 
 function deleteSubject(id){
 
-    fetch(`http://127.0.0.1:8000/manage_tutorlinc/subjects/${id}/`, {
+    fetch(`http://127.0.0.1:8000/manage_tutorlinc/teacher_subjects/${id}/`, {
         method: 'DELETE',
         headers: {
             'Authorization': `JWT ${accessToken}`,
@@ -97,57 +157,4 @@ function deleteSubject(id){
     .catch(error => {
         alert(error);
     })
-}
-
-
-function displaySubject(subjectData){
-    const tbody = document.getElementById('tbody');
-    
-    tbody.innerHTML='';
-
-    if(subjectData.length === 0){
-        tbody.innerHTML = '<tr><td colspan="5">No subject available</td></tr>';
-        return;
-    }
-
-    const headers = Object.keys(subjectData[0]).filter(header => (header !== 'id' && header !== 'day_to_teach' &&  header !== 'start_time' && header !== 'end_time' && header!=='teacher'));
-
-    subjectData.forEach(item => {
-        const tr = document.createElement('tr');
-        tr.className='tr';
-
-        const btnEdit = document.createElement('button');
-        const btnDelete = document.createElement('button');
-
-        btnEdit.className='btn-edit';
-        btnEdit.textContent='Edit';
-        btnEdit.addEventListener('click', function() {
-            if(item.id){
-                window.location.href = `edit-subject.html?id=${item.id}`;
-            }
-        })
-
-        btnDelete.className='btn-delete';
-        btnDelete.textContent='Delete';
-        btnDelete.addEventListener('click', function() {
-            deleteSubjectModal.style.display='flex';
-
-            deleteSubjectDeleteBtn.onclick=function(){
-                deleteSubject(item.id);
-             }
-             deleteSubjectCancelBtn.onclick=function(){
-                deleteSubjectModal.style.display='none';
-            }
-        })
-
-        headers.forEach(header => {
-            const td = document.createElement('td');
-            td.textContent = item[header];
-            tr.appendChild(td);
-            tr.appendChild(btnEdit)
-            tr.appendChild(btnDelete);
-        });
-        tbody.appendChild(tr);
-    });
-
 }

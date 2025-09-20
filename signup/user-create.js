@@ -8,7 +8,7 @@ const email = document.getElementById('email');
 const password = document.getElementById('password');
 const emailError = document.getElementById('email-error');
 const passwordError = document.getElementById('password-error');
-// const confirmPassword = document.getElementById('confirm-password');
+const confirmPassword = document.getElementById('confirm-password');
 const userSubmitBtn = document.getElementById('user-submit-btn');
 
 const userSpinner = document.querySelector('.user-spinner');
@@ -19,9 +19,9 @@ email.addEventListener('input', () => {
 password.addEventListener('input', () => {
    passwordError.textContent='';
 })
-// confirmPassword.addEventListener('input', () => {
-//    passwordError.textContent='';
-// })
+confirmPassword.addEventListener('input', () => {
+   passwordError.textContent='';
+})
 
 document.addEventListener('DOMContentLoaded', () => {
    step1.classList.add('current-step')
@@ -33,11 +33,11 @@ document.getElementById('user-info-form').addEventListener('submit',function(e) 
    emailError.textContent='';
    passwordError.textContent='';
 
-   //  if(password.value!==confirmPassword.value){
-   //    passwordError.textContent='Passwords do not match!';
-   //    window.location.href='#password-error';
-   //    return;
-   // }
+    if(password.value!==confirmPassword.value){
+      passwordError.textContent='Passwords do not match!';
+      window.location.href='#password-error';
+      return;
+   }
    userSpinner.style.display='inline-block';
    userSubmitBtn.disabled=true;
    

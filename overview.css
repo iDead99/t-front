@@ -15,7 +15,6 @@ body {
         opacity: 1;
     }
 }
-
 .menu-toggle-container{
     display: none;
     z-index: 1000;

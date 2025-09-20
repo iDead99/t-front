@@ -66,32 +66,50 @@
         <div class="hero-content">
             <h2>Find the Perfect Private Tutor Near You</h2>
             <p>Connect with qualified tutors in your area for personalized learning</p>
-            <form class="search-bar" id="search-bar">
-                <input id="location-search-input" type="text" placeholder="Enter your location">
-                <input id="subject-search-input" type="text" placeholder="What do you want to learn?" disabled>
-            </form>
 
-            <!-- New container for locations -->
-             <div class="location-result-overall-container">
-                <span class="location-title" style="display: none;">LOCATIONS</span>
-                <ul class="location-result-container"></ul>
-            </div>
-            <div class="subject-result-overall-container">
-                <span class="subject-title" style="display: none;">SUBJECTS</span>
-                <ul class="subject-result-container"></ul>
+            <div class="search-form-container">
+                <!-- CTA Buttons -->
+                <div class="cta-buttons">
+                    <a href="#secondary-btn" class="primary-btn">Find a Teacher</a>
+                    <a href="signup/user-create.html" class="secondary-btn">Become a Tutor</a>
+                </div>
+
+                <!-- Search Form -->
+                <form id="search-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="location-search-input">Location:</label>
+                        <input id="location-search-input" type="text" placeholder="Enter your location" required>
+                    </div>
+
+                    <div class="subject-selection-container">
+                        <h3>What do you want to learn?</h3>
+
+                        <div class="form-group">
+                            <label for="school-level">School Level:</label>
+                            <select id="school-level" required></select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="platform-subject">Subject Preference:</label>
+                            <select id="platform-subject" required></select>
+                        </div>
+
+                    </div>
+
+                    <button type="button" id="search-btn">
+                        🔎 Search Tutors
+                    </button>
+
+                </form>
             </div>
 
-            <div class="cta-buttons">
-                <a href="#secondary-btn" class="primary-btn"><label for="location-search-input">Find a Teacher</label></a>
-                <a href="signup/user-create.html" class="secondary-btn" >Become a Tutor</a>
-            </div>
         </div>
     </section>
     
-    
+    <hr style="opacity: 30%;">
     <h6>Our Tutors</h6>
     <h3>Our Tutors</h3>
-    <section class="teacher-list-section"></section>
+    <section class="teacher-list-section" id="teacher-list-section"></section>
 
     <!-- Features Section -->
     <section class="features">
@@ -187,6 +205,42 @@
             <a href="#location-search-input" class="primary-btn">Find Your Tutor Now</a>
         </div>
     </section>
+
+
+<!-- Student Feedback & Support Section -->
+<div class="chat-icon"></div>
+
+<!-- Feedback Modal -->
+<div class="feedback-modal" id="feedbackModal">
+  <div class="feedback-content">
+
+    <!-- Status Box -->
+    <div class="sending-status">
+      <span id="sending-status-message"></span>
+    </div>
+
+    <span class="close-btn">&times;</span>
+    <h6>FEEDBACK & SUPPORT</h6>
+    <h3>We Value Your Feedback</h3>
+    <p>If you have any concerns, suggestions, or need help, please let us know.</p>
+
+    <form class="feedback-form">
+      <div class="form-group">
+        <label for="student-email">Your Email:</label>
+        <input type="email" id="student-email" name="student-email" placeholder="Enter your email" required>
+      </div>
+      <div class="form-group">
+        <label for="student-feedback">Your Feedback:</label>
+        <textarea id="student-feedback" name="student-feedback" required placeholder="Write your feedback here"></textarea>
+      </div>
+      <button type="submit" class="feedback-submit-btn">
+        <span class="btn-text">Submit Feedback</span>
+        <span class="btn-loader" style="display: none;">⏳...</span>
+      </button>
+    </form>
+  </div>
+</div>
+
 
     <!-- Footer -->
     <footer id="footer">

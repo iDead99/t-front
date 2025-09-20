@@ -26,9 +26,13 @@
 
         <!-- Main Content -->
         <main class="main-content">
+            <div class="message-modal-container" style="display: none;">
+                <div class="message-symbol"></div>
+                <span id="message"></span>
+            </div>
 
             <div class="menu-toggle-container">
-                <button class="menu-toggle">☰</button> <!-- Hamburger Menu -->
+                <button class="menu-toggle">☰</button>
                 <hr>
             </div>
 
@@ -36,9 +40,9 @@
                 <h1>Create New Subject</h1>
             </header>
 
-            <div id="operation-done" style=" display: none; background-color: rgb(192, 253, 192); color: green; box-shadow: 0px 0px 20px 0px rgb(200, 255, 200); padding: 2px 20px;">
+            <!-- <div id="operation-done" class="operation-done">
                 <p>Operation done successfully!</p>
-            </div>
+            </div> -->
 
             <div class="back-link">
                 <a href="subject.html">Back</a>
@@ -46,20 +50,42 @@
 
             <section class="add-subject">
                 <form id="add-subject-form">
-                    <label for="subject">Subject</label>
-                    <input type="text" id="subject" name="subject" required>
+                    <label for="school-level">School Level</label>
+                    <select id="school-level" required></select>
 
-                    <label for="amount">Amount(GHS)/day of teaching</label>
+                    <label for="platform-subject">Subject</label>
+                    <select id="platform-subject" required></select>
+
+                    <label for="amount">Amount (GHS)/day of Teaching</label>
                     <input type="text" id="amount" name="amount" required>
 
-                    <label for="teaching-day">Day(s) to teach</label>
-                    <input type="text" id="teaching-day" name="teaching-day" required>
+                    <div class="shedule-container">
+                        <h3>Schedules for This Subject</h3>
+                        <div id="schedule-fields">
+                            <div class="schedule-item">
+                                <label>Day to Teach</label>
+                                <select class="day">
+                                    <option value="Sunday">Sunday</option>
+                                    <option value="Monday">Monday</option>
+                                    <option value="Tuesday">Tuesday</option>
+                                    <option value="Wednesday">Wednesday</option>
+                                    <option value="Thursday">Thursday</option>
+                                    <option value="Friday">Friday</option>
+                                    <option value="Saturday">Saturday</option>
+                                </select>
 
-                    <label for="start-time">Start time</label>
-                    <input type="time" id="start-time" name="start-time" required>
+                                <label>Start Time</label>
+                                <input type="time" class="start-time" required>
 
-                    <label for="end-time">End time</label>
-                    <input type="time" id="end-time" name="end-time" required>
+                                <label>End Time</label>
+                                <input type="time" class="end-time" required>
+                            </div>
+                        </div>
+
+                        <div class="add-schedule-btn-container">
+                            <button type="button" id="add-schedule-btn">+ Add Another Schedule</button>
+                        </div>
+                    </div>
 
                     <button type="submit" class="btn-add-subject">Add Subject</button>
                 </form>

@@ -8,6 +8,16 @@
     <link rel="stylesheet" href="teacher-preview.css">
 </head>
 <body>
+
+  <div class="inactive-modal-container" style="display: none;">
+    <div class="indicator">&#9888</div>
+    <span id="inactive-message">This teacher is currently inactive. Would you still like to send an inquiry?</span>
+    <div class="inactive-btn-container">
+      <button id="btn-yes">Yes</button>
+      <button id="btn-no">No</button>
+    </div>
+  </div>
+
     <!-- Header -->
     <header class="header">
         <div class="container">
@@ -36,10 +46,8 @@
 
     <!-- teacher additional data -->
     <div class="teacher-additional-data-container">
-
-        <div class="teacher-subject-container"></div>
-        <div class="teacher-address-container"></div>
-
+        <div class="subject-container"></div>
+        <div class="address-container"></div>
     </div>
 
     <!-- Modal for Image Preview -->
@@ -47,6 +55,10 @@
         <div class="modal-content">
             <form class="modal-form">
                 <h2>Send an inquiry</h2>
+                <label for="inquiry-subject">Subject</label>
+                <br>
+                <select id="inquiry-subject"></select>
+                <br>
                 <input type="text" id="full-name" required placeholder="Full name">
                 <br>
                 <input type="email" id="email" placeholder="Email (Optional)">
@@ -55,7 +67,7 @@
                 <br> <br>
                 <label for="message">Message</label>
                 <br> <br>
-                <textarea name="message" id="message" required rows="5"placeholder="Please give the teacher a message including the subject(s) you are interested in."></textarea>
+                <textarea name="message" id="message" required rows="5"placeholder="Introduce yourself and share what you’d like the teacher to know."></textarea>
                 <div class="modal-actions">
                     <button id="submit-button" class="btn-submit">Submit</button>
                     <button type="button" id="cancel-button" class="btn-cancel">Cancel</button>

@@ -11,78 +11,6 @@ const totalInquiry = document.getElementById('total-inquiries');
 const addNewSubjectModal = document.getElementById('add-new-subject-modal');
 const quitAddSubjectBtn = document.querySelector('.quit-add-subject-btn');
 
-
-const publicVapidKey = 'BF5-lsS79GGBTVETO7P9iQTa9X51iOjzurHQoW9TUbiCumAiDACW-brv8qpTqpra7Il75JA0nztP1M_wJ1JniSU';
-
-async function registerServiceWorker(userId) {
-  if ('serviceWorker' in navigator && 'PushManager' in window) {
-    try {
-      const permission = await Notification.requestPermission();
-      if (permission !== "granted") {
-        console.warn("Push permission not granted");
-        return;
-      }
-
-      const registration = await navigator.serviceWorker.register('service-worker.js');
-      console.log("✅ Service Worker registered", registration);
-
-      // Check for existing subscription
-      const existingSubscription = await registration.pushManager.getSubscription();
-      if (existingSubscription) {
-        console.log("🔁 Reusing existing subscription");
-        await sendSubscriptionToBackend(existingSubscription, userId);
-        return;
-      }
-
-      // Subscribe with new key
-      const subscription = await registration.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: urlBase64ToUint8Array(publicVapidKey)
-      });
-
-      console.log("✅ New subscription created:", subscription);
-
-      await sendSubscriptionToBackend(subscription, userId);
-
-    } catch (error) {
-      console.error("❌ Push subscription failed", error);
-    }
-  }
-}
-
-async function sendSubscriptionToBackend(subscription, userId) {
-  console.log("📩 Sending subscription to backend...");
-
-  await fetch('http://127.0.0.1:8000/manage_tutorlinc/subscriptions/', {
-    method: 'POST',
-    body: JSON.stringify({
-      user: userId,
-      endpoint: subscription.endpoint,
-      auth: subscription.toJSON().keys.auth,
-      p256dh: subscription.toJSON().keys.p256dh
-    }),
-    headers: {
-      'Content-Type': 'application/json'
-    }
-  });
-}
-
-function urlBase64ToUint8Array(base64String) {
-  const padding = '='.repeat((4 - base64String.length % 4) % 4);
-  const base64 = (base64String + padding)
-    .replace(/-/g, '+')
-    .replace(/_/g, '/');
-
-  const rawData = atob(base64);
-  const outputArray = new Uint8Array(rawData.length);
-
-  for (let i = 0; i < rawData.length; ++i) {
-    outputArray[i] = rawData.charCodeAt(i);
-  }
-  return outputArray;
-}
-
-
 menuToggle.addEventListener('click', () => {
     if(menuToggle.textContent === '☰'){
         menuToggle.textContent = '✖'
@@ -105,6 +33,93 @@ document.addEventListener('DOMContentLoaded', function() {
     getTeacher();
     getAvailabilityStatus();
 })
+
+
+const publicVapidKey = 'BF5-lsS79GGBTVETO7P9iQTa9X51iOjzurHQoW9TUbiCumAiDACW-brv8qpTqpra7Il75JA0nztP1M_wJ1JniSU';
+
+async function registerServiceWorker() {
+  if ('serviceWorker' in navigator && 'PushManager' in window) {
+    try {
+      const permission = await Notification.requestPermission();
+      if (permission !== "granted") {
+        console.warn("❌ Push permission not granted");
+        return;
+      }
+
+      const registration = await navigator.serviceWorker.register('service-worker.js');
+      console.log("✅ Service Worker registered:", registration);
+
+      // Check for existing subscription
+      const existingSubscription = await registration.pushManager.getSubscription();
+      if (existingSubscription) {
+        console.log("🔁 Reusing existing subscription");
+        await sendSubscriptionToBackend(existingSubscription);
+        return;
+      }
+
+      // Create new subscription
+      const subscription = await registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(publicVapidKey)
+      });
+
+      console.log("✅ New subscription created:", subscription);
+      await sendSubscriptionToBackend(subscription);
+
+    } catch (error) {
+      console.error("❌ Push subscription failed:", error);
+    }
+  } else {
+    console.warn("❌ Push messaging not supported");
+  }
+}
+
+async function sendSubscriptionToBackend(subscription) {
+  console.log("📩 Sending subscription to backend...");
+
+  // Convert binary keys to Base64
+  const auth = arrayBufferToBase64(subscription.getKey("auth"));
+  const p256dh = arrayBufferToBase64(subscription.getKey("p256dh"));
+
+  const response = await fetch('http://127.0.0.1:8000/manage_tutorlinc/subscriptions/', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `JWT ${accessToken}`
+    },
+    body: JSON.stringify({
+      endpoint: subscription.endpoint,
+      auth: auth,
+      p256dh: p256dh
+    })
+  });
+
+  if (!response.ok) {
+    console.error("❌ Failed to send subscription:", await response.text());
+  } else {
+    console.log("✅ Subscription stored on backend");
+  }
+}
+
+function urlBase64ToUint8Array(base64String) {
+  const padding = '='.repeat((4 - base64String.length % 4) % 4);
+  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const rawData = atob(base64);
+  const outputArray = new Uint8Array(rawData.length);
+  for (let i = 0; i < rawData.length; ++i) {
+    outputArray[i] = rawData.charCodeAt(i);
+  }
+  return outputArray;
+}
+
+function arrayBufferToBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = '';
+  for (let i = 0; i < bytes.byteLength; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
 
 function getTeacher(){
 
@@ -134,7 +149,7 @@ function getTeacher(){
 
 function getSubject(id){
 
-    fetch(`http://127.0.0.1:8000/manage_tutorlinc/subjects/?teacher__id=${id}`, {
+    fetch(`http://127.0.0.1:8000/manage_tutorlinc/teacher_subjects/?teacher__id=${id}`, {
         headers: {
             'Authorization': `JWT ${accessToken}`,
             'Content-Type': 'application/json',

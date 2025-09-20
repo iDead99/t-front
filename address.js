@@ -5,12 +5,22 @@ const street = document.getElementById('street');
 
 const submitBtn = document.querySelector('.btn-update-address');
 
-const operationDone = document.getElementById('operation-done');
+// const operationDone = document.getElementById('operation-done');
 const updateMessage = document.getElementById('update-message');
 
 const menuToggleContainer = document.querySelector('.menu-toggle-container');
 const menuToggle = document.querySelector('.menu-toggle');
 const sidebar = document.querySelector('.sidebar')
+
+document.querySelector('.message-modal-container').addEventListener('click', () => {
+    document.querySelector('.message-modal-container').style.display = 'none';
+})
+
+function displayMessageModal(messageSymbol, message){
+    document.querySelector('.message-modal-container').style.display = 'flex';
+    document.querySelector('.message-symbol').innerHTML = messageSymbol;
+    document.getElementById('message').textContent = message;
+}
 
 menuToggle.addEventListener('click', () => {
     if(menuToggle.textContent === '☰'){
@@ -24,18 +34,18 @@ menuToggle.addEventListener('click', () => {
     }
 });
 
-region.addEventListener('input', () => {
-    operationDone.style.display = 'none';
-    updateMessage.style.display = 'block';
-})
-town.addEventListener('input', () => {
-    operationDone.style.display = 'none';
-    updateMessage.style.display = 'block';
-})
-street.addEventListener('input', () => {
-    operationDone.style.display = 'none';
-    updateMessage.style.display = 'block';
-})
+// region.addEventListener('input', () => {
+//     operationDone.style.display = 'none';
+//     updateMessage.style.display = 'block';
+// })
+// town.addEventListener('input', () => {
+//     operationDone.style.display = 'none';
+//     updateMessage.style.display = 'block';
+// })
+// street.addEventListener('input', () => {
+//     operationDone.style.display = 'none';
+//     updateMessage.style.display = 'block';
+// })
 
 const accessToken=localStorage.getItem('accessToken');
 
@@ -63,6 +73,7 @@ function getTeacher(){
     })
     .then(data => {
         getAddress(data.id);
+        displayMessageModal('&#8505', 'If you\'ve recently moved or changed your teaching location, please update your profile address to reflect your new location for accurate students search results.')
     })
     .catch(error => {
         alert(error)
@@ -143,9 +154,10 @@ function updateAddress(id) {
         if (!response.ok) {
             throw new Error('Network was not ok!');
         } else {
-            updateMessage.style.display = 'none';
-            operationDone.style.display = 'block';
-            window.location.href='#operation-done'
+            // updateMessage.style.display = 'none';
+            displayMessageModal('&#10004', 'Operation done successfully!')
+            // operationDone.style.display = 'block';
+            // window.location.href='#operation-done'
             submitBtn.disabled = false;
             if (submitBtn.disabled === false) {
                 submitBtn.style.opacity = '100%';

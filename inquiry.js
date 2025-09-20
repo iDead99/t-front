@@ -10,7 +10,7 @@ const deleteInquiryCancelBtn = document.getElementById('delete-inquiry-cancel-bt
 
 const inquiryResponseModal = document.querySelector('.inquiry-response-modal');
 const inquiryHeader = document.querySelector('.inquiry-header');
-const fullName = document.getElementById('full-name');
+const subject = document.getElementById('subject');
 const email = document.getElementById('email');
 const phone = document.getElementById('phone');
 const message = document.getElementById('message');
@@ -106,65 +106,66 @@ function deleteInquiry(id){
     })
 }
 
-function displayInquiry(inquiryData){
+function displayInquiry(inquiryData) {
     const tbody = document.getElementById('tbody');
-    
-    tbody.innerHTML='';
+    tbody.innerHTML = '';
 
-    if(inquiryData.length === 0){
-        tbody.innerHTML = '<tr><td colspan="5">No inquiry available</td></tr>';
+    if (inquiryData.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;">No inquiry available</td></tr>';
         return;
     }
 
-    const headers = Object.keys(inquiryData[0]).filter(header => (header !== 'id' && header !== 'email' &&  header !== 'phone' && header !== 'message' &&  header !== 'teacher'));
-
     inquiryData.forEach(item => {
         const tr = document.createElement('tr');
-        tr.className='tr';
+        tr.className = 'tr';
+
+        // Student name
+        const tdStudent = document.createElement('td');
+        tdStudent.textContent = item.student_name;
+        tr.appendChild(tdStudent);
+
+        // Subject with school level
+        const tdSubject = document.createElement('td');
+        tdSubject.textContent = `${item.subject.name} (${item.subject.school_level.name})`;
+        tr.appendChild(tdSubject);
+
+        // Action buttons
+        const tdActions = document.createElement('td');
+        tdActions.className = 'td-actions';
 
         const btnView = document.createElement('button');
-        const btnDelete = document.createElement('button');
-
-        btnView.className='btn-view';
-        btnView.textContent='view';
-        btnView.addEventListener('click', function() {
+        btnView.className = 'btn-view';
+        btnView.textContent = 'View';
+        btnView.addEventListener('click', function () {
             inquiryHeader.textContent = `An inquiry from ${item.student_name}`;
-            fullName.textContent = item.student_name;
-            if(item.email === null || item.email === ""){
-                email.innerHTML = '<i>[No email provided]</i>';
-            }
-            else{
-                email.textContent = item.email;
-            }
+            subject.textContent = `${item.subject.name} (${item.subject.school_level.name})`;
+            email.innerHTML = (item.email === null || item.email === "") ? '<i>[No email provided]</i>' : item.email;
             phone.textContent = item.phone;
             message.textContent = item.message;
             inquiryResponseModal.style.display = 'flex';
-        })
-
-        btnDelete.className='btn-delete';
-        btnDelete.textContent='Delete';
-        btnDelete.addEventListener('click', function() {
-            deleteInquiryModal.style.display='flex';
-
-            deleteInquiryDeleteBtn.onclick=function(){
-                deleteInquiry(item.id);
-             }
-             deleteInquiryCancelBtn.onclick=function(){
-                deleteInquiryModal.style.display='none';
-            }
-        })
-
-        headers.forEach(header => {
-            const td = document.createElement('td');
-            td.textContent = item[header];
-            tr.appendChild(td);
-            tr.appendChild(btnView);
-            tr.appendChild(btnDelete);
         });
+
+        const btnDelete = document.createElement('button');
+        btnDelete.className = 'btn-delete';
+        btnDelete.textContent = 'Delete';
+        btnDelete.addEventListener('click', function () {
+            deleteInquiryModal.style.display = 'flex';
+            deleteInquiryDeleteBtn.onclick = function () {
+                deleteInquiry(item.id);
+            };
+            deleteInquiryCancelBtn.onclick = function () {
+                deleteInquiryModal.style.display = 'none';
+            };
+        });
+
+        tdActions.appendChild(btnView);
+        tdActions.appendChild(btnDelete);
+        tr.appendChild(tdActions);
+
         tbody.appendChild(tr);
     });
-
 }
+
 
 quitInquiryResponse.addEventListener('click', () => {
     inquiryResponseModal.style.display = 'none';
